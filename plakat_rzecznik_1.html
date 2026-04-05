@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rzecznik Praw Ucznia – Tomek Morek</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1a6ce8;
+    --sky: #5bb8ff;
+    --cream: #f5f0e8;
+    --gold: #e8c84a;
+    --text: #0d1b2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+  }
+
+  .poster {
+    width: 794px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* BIG decorative stripes */
+  .stripe-top {
+    height: 12px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 50%, var(--gold) 100%);
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 48px 52px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,108,232,0.35) 0%, transparent 70%);
+  }
+
+  .header::after {
+    content: 'RPU';
+    position: absolute;
+    bottom: -20px; right: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 10px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: #fff;
+    line-height: 0.95;
+    letter-spacing: 1px;
+  }
+
+  .header h1 span {
+    display: block;
+    color: var(--sky);
+  }
+
+  .meta {
+    margin-top: 20px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta-item strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 400;
+  }
+
+  .dot { color: var(--gold); }
+
+  /* BODY */
+  .body {
+    padding: 48px 52px;
+  }
+
+  .section {
+    margin-bottom: 44px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--blue);
+    line-height: 1;
+    opacity: 0.18;
+  }
+
+  .section-content {}
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .section-body {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #2c3e50;
+    font-weight: 300;
+  }
+
+  .section-body strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* Divider */
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue) 0%, transparent 100%);
+    margin-bottom: 44px;
+    opacity: 0.2;
+  }
+
+  /* Case section */
+  .case-box {
+    background: var(--navy);
+    color: #fff;
+    padding: 32px 36px;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .case-box::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--gold);
+  }
+
+  .case-box p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 16px;
+  }
+
+  .case-box p:last-child { margin-bottom: 0; }
+
+  .case-box strong {
+    color: var(--sky);
+    font-weight: 600;
+  }
+
+  .steps {
+    margin: 14px 0 18px 0;
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps li {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.6;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+  }
+
+  .step-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    line-height: 1.4;
+  }
+
+  .speech {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 18px;
+    margin-top: 18px;
+  }
+
+  .speech-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .speech p {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* FOOTER */
+  .footer {
+    height: 10px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--blue) 50%, var(--navy) 100%);
+  }
+
+  /* print */
+  @media print {
+    body { padding: 0; background: white; }
+    .poster { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="stripe-top"></div>
+
+  <div class="header">
+    <div class="tag">Kandydat · Rzecznik Praw Ucznia</div>
+    <h1>Tomek<span>Morek</span></h1>
+    <div class="meta">
+      <div class="meta-item"><span class="dot">●</span> Klasa: <strong>3R · DP1</strong></div>
+      <div class="meta-item"><span class="dot">●</span> Rozszerzenia: <strong>Historia, Matematyka, Angielski</strong></div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- 1 -->
+    <div class="section">
+      <div class="section-num">1</div>
+      <div class="section-content">
+        <div class="section-label">Kim jestem</div>
+        <div class="section-title">Kilka słów o mnie</div>
+        <div class="section-body">
+          Jestem uczniem klasy <strong>3R, rocznik DP1</strong>. Rozszerzam historię, matematykę i angielski. Znam szkołę od środka: jej zasady, jej ludzi i, co ważne, jej problemy. Wiem, jak wygląda szkolna codzienność z perspektywy ucznia, i właśnie dlatego chcę działać jako głos społeczności.
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 2 -->
+    <div class="section">
+      <div class="section-num">2</div>
+      <div class="section-content">
+        <div class="section-label">Motywacja</div>
+        <div class="section-title">Dlaczego chcę zostać Rzecznikiem?</div>
+        <div class="section-body">
+          Wierzę, że każdy uczeń zasługuje na to, by być wysłuchanym — niezależnie od klasy, ocen czy popularności. Zbyt często sprawy, które naprawdę dotyczą uczniów, kończą się zanim ktokolwiek zapyta ich o zdanie. Chcę to zmienić. Jako Rzecznik chcę być <strong>realnym łącznikiem</strong> między uczniami a szkołą — kimś, do kogo można przyjść z problemem i wiedzieć, że zostanie on potraktowany poważnie.
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 3 -->
+    <div class="section">
+      <div class="section-num">3</div>
+      <div class="section-content">
+        <div class="section-label">Moje atuty</div>
+        <div class="section-title">Dlaczego będę dobrym Rzecznikiem?</div>
+        <div class="section-body">
+          Mam <strong>dobre relacje z nauczycielami</strong>, potrafię rozmawiać z dorosłymi bez owijania w bawełnę, ale też z szacunkiem. Co ważne, sam przeszedłem przez komisję dyscyplinarną w pierwszej klasie i wiem, jak bardzo w takiej chwili liczy się ktoś, kto po prostu stoi obok. To doświadczenie nauczyło mnie, że procedura musi służyć sprawiedliwości, nie odwrotnie.
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- 4 -->
+    <div class="section">
+      <div class="section-num">4</div>
+      <div class="section-content">
+        <div class="section-label">Studium przypadku</div>
+        <div class="section-title">Komisja dyscyplinarna — co bym zrobił?</div>
+
+        <div class="case-box">
+          <p>
+            Uczennica <strong>„B"</strong> prosi mnie na korytarzu, żebym nie bronił <strong>„A"</strong> na komisji. „A" jeszcze się do mnie nie zgłosiła.
+          </p>
+
+          <p><strong>Moje kolejne kroki:</strong></p>
+
+          <ol class="steps">
+            <li>
+              <span class="step-n">1</span>
+              <span>Wysłucham „B" z pełną uwagą i powiem jej wprost, że jej krzywda jest dla mnie ważna — ale że nie mogę przyrzekać działań, które naruszałyby zasady mojej roli.</span>
+            </li>
+            <li>
+              <span class="step-n">2</span>
+              <span>Skontaktuję się z „A" i poinformuję ją o przysługujących jej prawach — decyzja o zwróceniu się do Rzecznika należy wyłącznie do niej.</span>
+            </li>
+            <li>
+              <span class="step-n">3</span>
+              <span>Zapoznam się z dokumentacją sprawy i upewnię się, że procedura komisji jest prowadzona zgodnie z regulaminem szkoły.</span>
+            </li>
+            <li>
+              <span class="step-n">4</span>
+              <span>Jeśli zostanę zaproszony na komisję — lub jeśli „A" poprosi o wsparcie — zabiorę głos w sprawie rzetelności procesu, nie wyroku.</span>
+            </li>
+          </ol>
+
+          <div class="speech">
+            <div class="speech-label">Przykładowa mowa na komisji</div>
+            <p>
+              „Szanowna Komisjo — nie stoję tu, żeby bronić czynów ani orzekać o winie. Jestem tu, żeby upewnić się, że każda ze stron miała szansę zostać wysłuchana, a decyzja zostanie podjęta na podstawie faktów, nie emocji. Prawa ucznia obowiązują wszystkich — również tych, którym stawia się poważne zarzuty. Sprawiedliwość wymaga rzetelnego procesu. Proszę o jego zachowanie."
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer"></div>
+</div>
+</body>
+</html>
